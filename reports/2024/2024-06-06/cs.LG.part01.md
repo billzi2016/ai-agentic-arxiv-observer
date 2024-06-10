@@ -1,0 +1,21 @@
+# 2024-06-06 · cs.LG · Part 1/1
+
+> 论文数：132 | 模型：/data0/projects/fang_lab/agentic-arxiv-observer/vllm/models/gpt-oss-120b
+
+**2024‑06‑06  cs.LG（机器学习）每日研究动态报告**  
+（共 132 篇论文，本文按照研究主题进行归类，力求在保持摘要真实性的前提下，对每篇工作进行核心要点的概括，并对整体趋势作出解读。后文的专有名词、模型/数据集/方法名称均保留原英文形式，以便读者快速检索原文。）
+
+---
+
+## 一、今日热点方向概览
+
+| 方向 | 代表性论文（编号） | 研究动机/核心问题 | 主要技术/方法 | 实验/数据集 | 关键结论 |
+|------|------------------|-------------------|--------------|------------|----------|
+| **1. 可解释性、特征抽取与记忆机制** | 1、66、39、52、30、45、46、59、60 | 传统深度网络的内部表征往往“黑箱”，难以解释或检测不合理记忆。 | 稀疏自编码器（SAE、k‑sparse AE）、Sharpness‑Aware 目标、信息论指标（MIR、HDR）、条件熵估计、物理一致性约束、Hessian‑based 度量、校准可视化 | 在 InceptionV1、GPT‑4、VGG‑等大模型上发现新的局部特征；提出通用的 Sharpness 测度族（Frob‑SAM/Det‑SAM）；提出可解释的记忆分析框架。 |
+| **2. 图神经网络（GNN）结构瓶颈与新型消息传递** | 3、23、31、55、56、57、91、103、122 | “over‑squashing” 与噪声标签导致长程信息难以传播；在大尺度图上保持鲁棒性仍是挑战。 | 扩宽感知消息传递（PANDA）、图 U‑Net + Gaussian‑Mixture‑Convolution、全局同质性提升（Talos）、基于 Dirichlet 混合的线性意见池（Linear Opinion Pooling）、能量‑基不确定性（GEBM）、Clifford 多向量网络、谱不变 GNN（EPNN） | 与传统图重连方法相比，PANDA 在 OGB‑datasets 上提升 2–5%；Talos 在大图防御攻击时几乎不增加计算开销；EPNN 在 3‑WL 表达力上达到上限。 |
+| **3. 强化学习（RL）与策略优化** | 2、4、9、15、16、21、35、38、41、42、43、62、63、64、71、99、102、120 | 采样效率低、策略收敛慢、对噪声/对手行为的鲁棒性不足。 | 动态趋势点检测（DTF‑net），反思式策略优化（RPO），连续动作遮蔽（Action Masking），图‑基快速实例选择（FastGAS），资源‑受限质量‑多样性（RefQD），梯度裁剪的平滑剪枝（DPM），可调悲观/乐观的 USAC，离线 PPO（ToPPO），神经符号点过程（Neuro‑Symbolic TPP），ExpectRL（期望回归），确定性不确定性传播（MOMBO），Transformer‑学习 HMM 限制（Block‑CoT），批量线性带臂（E⁴），离线轨迹扩散（ATraDiff），期望‑回归的自适应阈值，策略保守性（SCQ） | 通过将历史/未来状态信息并入更新，RPO 在 MuJoCo‑benchmark 上提升 30% 以上样本效率；DTF‑net 能捕获突变点并显著改进趋势预测；USAC 在连续控制任务中实现最优的乐观‑悲观平衡；SCQ 在 D4RL 中超过 CQL 近 10% 的平均回报。 |
+| **4. 时间序列与趋势预测** | 2、11、19、29、53、67、68、70、98、128、129 | 多变量序列的非平稳性、嵌套周期与噪声使传统 Transformer/MLP 受限。 | 动态趋势点检测 + RL（DTF‑net），Wavelet‑卷积 + Period‑Aware Attention（TwinS），自适应多尺度分解（AMD），小波包子空间子空间聚类（WP‑SC），早期预测的多目标 RL（STEMO），天气超分辨率（SR3/ResDiff），多步蒸馏 + 瞬时匹配（Moment Matching），压缩低秩学习（Compressible Dynamics），2‑D 状态空间模型（Chimera），线性复杂度 FPN‑fusion，连续测试时域适配（TAAD） | TwinS 在 Wavelet 分析下相较 PatchTST 提升最高 25.8% MSE；AMD 在多种基准上实现 SOTA 并显著降低计算成本；ResDiff 在 WeatherBench‑2m‑Temp 上将 MSE 减少 30%；Chimera 在长短期预测、异常检测任务上均优于最新 SSM/Transformer。 |
+| **5. 生成模型、扩散与大模型** | 7、8、18、25、37、44、46、68、81、102、117、131、132 | 大规模生成模型的微调、跨模态、物理约束以及采样效率仍是瓶颈。 | 贝叶斯功率转向（BPS），语言‑驱动 3D 分子设计（BindGPT），重新参数化吸收离散扩散（RADD），低秩相似度挖掘（LoRS），量子隐式表示（QIREN），向量化条件神经场（VCNeF），潜在神经算子（LNO），多步蒸馏 + 瞬时匹配（Distill Diffusion），扩散‑驱动的逆问题（Protein‑Diffusion），通用离散掩码扩散框架（MD4），流体预测的 LLM（FLUID‑LLM），B‑样条 + 神经算子混合（Hybrid B‑Spline NN），LLM‑助力电路拓扑合成（CIRCUITSYNTH） | BPS 在 COCO‑Sketch 上 FID=10.49，显著优于 LoRA；BindGPT 在 3D‑分子生成任务上比最先进的 Diffusion/LM/ GNN 低两数量级的采样成本；RADD 通过时间‑独立条件概率实现 2‑3× 采样加速；VCNeF 在 3‑D PDE 上一次性并行求解 10⁶ 个点，显著提升内存/时间效率。 |
+| **6. 大语言模型（LLM）与少样本学习** | 20、30、34、36、40、41、43、74、84、86、91、94、95、98、111、112、115、118、121、124、126 | LLM 在推理、校准、对齐、边缘部署、低资源场景中的表现差异显著。 | SVD‑剪枝提升 ICL，信息论视角的嵌入分析，跨模态特征学习（MuJo），个体处理效应（PairNet），TinyML 边缘基准（BiomedBench），可调悲观/乐观的 USAC，神经‑符号 TPP，计算‑最优文本嵌入配方，基于 RL 的离线策略学习（ATraDiff），自举对齐（SPAC），标签噪声基准（NoisyGL），近似感知 BO，电路断路器（Circuit Breakers），高维 PDE 向量化场（VCNeF），LLM 预测不确定性（SDLG），神经‑符号学习复杂度，负面反馈的推荐系统，在线联合微调 Flow，切线微分隐私，差分可微调调度，自动化服务监管语言（Horae） | SVD‑剪枝在深层层剪枝时提升 ICL 稳定性（Top‑1 提升 2%+），USAC 在 MuJoCo‑control 中超过 SAC 12%；SPAC 在 7B Mistral 上实现理论保证且在 Open LLM Leaderboard 中排名前列；NoisyGL 为 GNN 标准化噪声评估提供统一基准；Circuit Breakers 在文本/多模态生成中几乎无代价阻止有害输出。 |
+| **7. 优化、资源效率与离线学习** | 6、12、15、16、25、44、46、70、71、94、98、104、119、120、130、131、135（未出现） | 在资源受限的实际系统中，如何以更少的算力/数据实现同等或更好性能。 | Sharpness‑Aware 统一框架（Frob‑SAM/Det‑SAM），离线多目标基准（Design‑Bench‑MOO），图‑快速选择（FastGAS），资源‑受限 QD（RefQD），低秩相似度蒸馏（LoRS），向量化神经场（VCNeF），潜在神经算子（LNO），压缩低秩学习（Compressible Dynamics）、E⁴ 批量线性带臂、近似感知 BO、混合 B‑样条算子、偏差‑校准 BNN（KL‑regularized），数字孪生多保真建模（Aquaculture 双保真），策略保守 Q‑Learning（SCQ），数据蒸馏偏差缓解（Bias‑Distill） | 在离线 MOO 基准上所有方法均超过训练集最高值；FastGAS 将实例选择时间从数分钟降至秒级；RefQD 将 GPU 内存占用降低至原来的 3.7%（Atari）或 16%（QDax）；E⁴ 只需 3 个批次即可获得极限 regret；SCQ 在 D4RL 连续控制任务中显著抑制过度悲观导致的性能下降。 |
+| **8. 不确定性、鲁棒性与安全** | 55、56、60、62、63、95、96、102、105、108、110、112、113、115、123、124、125、127、129、133（未出现） | 量化模型预测不确定性、提升对抗鲁棒性、降低高危输出的风险。 | 线性意见池（Dirichlet混合），能量‑基不确定性（GEBM），校准‑分解视角（Bregman），期望回归（ExpectRL），确定性不确定性传播（MOMBO），电路断路器（Circuit Breakers），KL‑正则化函数空间 VI，离散掩码扩散（MD4），对齐的贝叶斯近似（SPAC），梯度裁剪的 AdaGrad‑Norm/Adam‑Norm，神经‑符号梯度估计（WeightME），导数保持可达性分析（Derivative
