@@ -1,0 +1,12 @@
+.env
+
+# Data (large files, ~4 GB+)
+data/
+*.zip
+*.json
+*.jsonl
+
+# Cache
+__pycache__/
+*.pyc
+.cache/

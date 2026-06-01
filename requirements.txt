@@ -1,0 +1,4 @@
+ollama
+tqdm
+tiktoken
+python-dotenv
